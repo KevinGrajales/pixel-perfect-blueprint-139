@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the application frontend-only within the required TanStack React shell; the platform does not support replacing its framework.
+- Keep demonstration records and deterministic response rules in a browser-safe knowledge module, independent of the chat UI, so document retrieval can replace it later.
+- Keep conversations in React memory only; no backend, AI API, or persistent personal-data storage is used in this demonstration.
