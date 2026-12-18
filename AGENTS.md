@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep the application frontend-only within the required TanStack React shell; the platform does not support replacing its framework.
+- Keep the existing TanStack React shell and design; server-side OpenRouter calls use createServerFn and a server-only SDK helper to keep credentials out of browser bundles.
 - Keep demonstration records and deterministic response rules in a browser-safe knowledge module, independent of the chat UI, so document retrieval can replace it later.
-- Keep conversations in React memory only; no backend, AI API, or persistent personal-data storage is used in this demonstration.
+- Keep conversations in React memory only; send bounded, screened history to the server without persistent personal-data storage.
