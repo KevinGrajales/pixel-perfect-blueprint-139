@@ -57,6 +57,22 @@ describe('BlueBot OpenRouter rules', () => {
     expect(result.ok && result.answer.model).toBe(BLUEBOT_MODEL);
     expect(result.ok && result.answer.requestId).toBe('test-response');
   });
+  it('sends the conversation context for a follow-up and keeps the matching local record', async () => {
+    const { sdk, send } = mockClient(BLUEBOT_MODEL, 'El precio de ejemplo de la Yamaha MT-03 es $31.500.000 COP.');
+    const history = [{ role: 'user' as const, content: 'Yamaha MT-03' }, { role: 'assistant' as const, content: 'Motocicleta de demostración.' }];
+    const result = await generateBlueBotAnswer({ message: '¿Y cuánto cuesta esa?', history }, 'test-only', sdk);
+    expect(send.mock.calls[0]?.[0].chatRequest.messages.slice(1)).toEqual([...history, { role: 'user', content: '¿Y cuánto cuesta esa?' }]);
+    expect(result.ok && result.answer.source).toBe('catalog');
+    expect(result.ok && result.answer.bikes?.map(bike => bike.id)).toEqual(['mt03']);
+    expect(result.ok && result.answer.model).toBe(BLUEBOT_MODEL);
+  });
+  it('accepts the reported base identifier while still requesting only the free route', async () => {
+    const { sdk, send } = mockClient('liquid/lfm-3-1.7b');
+    const result = await generateBlueBotAnswer(input, 'test-only', sdk);
+    expect(result.ok).toBe(true);
+    expect(send.mock.calls[0]?.[0].chatRequest.model).toBe('liquid/lfm-3-1.7b:free');
+    expect(send.mock.calls[0]?.[0].chatRequest.provider?.allowFallbacks).toBe(false);
+  });
   it('does not invent information when no local knowledge matches', async () => {
     const { sdk } = mockClient();
     const result = await generateBlueBotAnswer({ message: 'clima de mañana', history: [] }, 'test-only', sdk);

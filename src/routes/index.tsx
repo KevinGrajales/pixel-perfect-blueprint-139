@@ -45,7 +45,7 @@ function Index() {
   const requestVersion = useRef(0);
   const sending = useRef(false);
   const ask = useServerFn(askBlueBot);
-  const mutation = useMutation({ mutationFn: ask });
+  const mutation = useMutation({ mutationFn: ask, networkMode: 'always', retry: false });
   const inputRef = useRef<HTMLInputElement>(null);
   const counter = useRef(0);
   useEffect(() => { if (messages.length || loading) bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); else conversationRef.current?.scrollTo({ top: 0 }); }, [messages, loading]);

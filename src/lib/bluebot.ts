@@ -31,7 +31,8 @@ export function getAnswer(input: string): Answer {
   if (/garantia|mantenimiento|taller/.test(q)) return { kind: 'answer', source: 'warranty', text: 'Te recomendamos seguir el plan de mantenimiento del fabricante y conservar los soportes. La cobertura y duración de la garantía deben confirmarse con un asesor; no tenemos condiciones comerciales verificadas. Si tienes una falla o reclamación, solicita atención humana.' };
   if (/ubic|sede|donde|direccion|horario/.test(q)) return { kind: 'answer', source: 'locations', text: 'MotoBlue está en Medellín, Antioquia. Para esta demostración mostramos dos sedes ficticias: El Poblado — Calle 10 # 43-20 y Laureles — Carrera 70 # 44-15. No visites estas direcciones sin confirmación: las sedes reales y sus horarios están pendientes.' };
   if (/prueba|manejo|agendar|servicio|asesoria|cita/.test(q)) return { kind: 'answer', source: 'services', text: 'Puedes consultar por pruebas de manejo, mantenimiento y asesoría personalizada. Un asesor debe confirmar la motocicleta, disponibilidad y fecha. Esta demostración no agenda citas ni confirma reservas. ¿Quieres contactar con un asesor?' };
-  const named = motorcycles.filter(b => q.includes(normalize(b.model)) || q.includes(normalize(b.model).replace(/[^a-z0-9]/g, '')) || q.includes(normalize(b.brand)));
+  const modelMatches = motorcycles.filter(b => q.includes(normalize(b.model)) || q.includes(normalize(b.model).replace(/[^a-z0-9]/g, '')));
+  const named = modelMatches.length ? modelMatches : motorcycles.filter(b => q.includes(normalize(b.brand)));
   if (named.length) return { kind: 'answer', source: 'catalog', text: 'Estos son los modelos que encontré en nuestro catálogo de demostración. Los precios y la disponibilidad son ejemplos, no ofertas vigentes.', bikes: named };
   if (/moto|precio|cilindraje|catalogo|economica|barata|scooter|naked|deportiva|adventure|touring|urbana|doble proposito|compar/.test(q)) {
     let bikes = [...motorcycles];

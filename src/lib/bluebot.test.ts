@@ -12,4 +12,11 @@ describe('BlueBot demonstration safeguards', () => {
     expect(sources[answer.source].section).toBe('Motocicletas y precios');
   });
   it('keeps example financing at 30 percent without approving credit', () => expect(getAnswer('opciones de financiación').text).toContain('30 %'));
+  it('retrieves only the requested model when its brand also matches other motorcycles', () => {
+    expect(getAnswer('Yamaha MT-03').bikes?.map(bike => bike.id)).toEqual(['mt03']);
+    expect(getAnswer('Kawasaki Ninja 400').bikes?.map(bike => bike.id)).toEqual(['ninja']);
+  });
+  it('still retrieves every matching motorcycle for a brand-only question', () => {
+    expect(getAnswer('Yamaha').bikes?.map(bike => bike.id)).toEqual(['mt03', 'xtz']);
+  });
 });
